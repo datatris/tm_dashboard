@@ -1,12 +1,12 @@
 name: Transfermarkt Scraper
 
 on:
-#  schedule:
-#    - cron: "0 4 * * *"    # 06:00 MESZ
-#    - cron: "0 10 * * *"   # 12:00 MESZ
-#    - cron: "0 18 * * *"   # 20:00 MESZ
-#    - cron: "0 20 * * *"  # 22:00 MESZ
-#    - cron: "30 21 * * *"  # 23:30 MESZ
+  schedule:
+    - cron: "0 4 * * *"    # 06:00 MESZ
+    - cron: "0 10 * * *"   # 12:00 MESZ
+    - cron: "0 18 * * *"   # 20:00 MESZ
+    - cron: "0 20 * * *"  # 22:00 MESZ
+    - cron: "30 21 * * *"  # 23:30 MESZ
 
     # Alle 4 Stunden (UTC!)
 #   - cron: "0 */4 * * *"
@@ -43,10 +43,10 @@ jobs:
           SCRAPER_DEBUG: "1"
         run: python scraper.py
 
-      - name: Gerüchteküche scrapen (datageruechte.json)
-        env:
-          SCRAPER_DEBUG: "1"
-        run: python scraper_geruechte.py
+  #    - name: Gerüchteküche scrapen (datageruechte.json)
+#        env:
+ #         SCRAPER_DEBUG: "1"
+ #       run: python scraper_geruechte.py
 
       - name: Debug-HTML als Artifact hochladen
         if: always()
@@ -61,10 +61,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data.json datageruechte.json
+          git add data.json 
           # Nur committen, wenn sich wirklich etwas geändert hat
           if git diff --staged --quiet; then
-            echo "Keine Änderungen an data.json / datageruechte.json"
+            echo "Keine Änderungen an data.json"
           else
             git commit -m "Automatisches Update: $(date -u +'%Y-%m-%d %H:%M UTC')"
             git push
